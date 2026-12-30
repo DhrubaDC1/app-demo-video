@@ -1,0 +1,5 @@
+.frames/
+.render-*/
+.film.html
+example/*.jpg
+example/out.mp4

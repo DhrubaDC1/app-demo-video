@@ -1,0 +1,13 @@
+{
+  "brand": "brand.json",
+  "scenes": [
+    { "intro": "New in", "date": "Spring update" },
+    { "title": ["Water a plant", "in two taps."] },
+    { "clip": "water", "from": 0.4, "focus": [[2.4, 700, 2400]], "ticks": [5.4] },
+    { "title": ["See your week", "at a glance."] },
+    { "clip": "week", "from": 0.4, "focus": [[2.6, 200, 1500]], "ticks": [2.1, 2.5, 2.9, 3.3, 4.0] },
+    { "title": ["Both in", "light and dark."] },
+    { "row": [{ "clip": "water" }, { "clip": "week" }, { "clip": "d_water" }, { "clip": "d_week" }], "dark": true, "rate": 1 },
+    { "end": true }
+  ]
+}

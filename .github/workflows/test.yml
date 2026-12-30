@@ -1,0 +1,41 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  sample:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: |
+          case "$RUNNER_OS" in
+            Linux) sudo apt-get update -q && sudo apt-get install -yq ffmpeg ;;
+            macOS) brew install -q ffmpeg-full && echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH" ;;
+            Windows) choco install ffmpeg -y --no-progress ;;
+          esac
+      - run: node skills/app-demo-video/demo.mjs sheet example/water.mp4
+      - run: node skills/app-demo-video/demo.mjs stills example/demo.json
+      - run: node skills/app-demo-video/demo.mjs render example/demo.json example/out.mp4
+      - run: bash -n skills/app-demo-video/phone.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-${{ matrix.os }}
+          path: |
+            example/stills.jpg
+            example/water.jpg
+            example/out.mp4

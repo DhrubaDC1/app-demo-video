@@ -1,0 +1,7 @@
+{
+  "name": "Fernly",
+  "logo": "logo.svg",
+  "logoGap": 34,
+  "fonts": { "400": "fonts/SchibstedGrotesk-Regular.ttf", "600": "fonts/SchibstedGrotesk-SemiBold.ttf" },
+  "colors": { "canvas": "#E6E9DA", "ink": "#17231C", "accent": "#8CC45C", "end1": "#B5DB86", "end2": "#7DB75A", "endInk": "#17231C" }
+}
