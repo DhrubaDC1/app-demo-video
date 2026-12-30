@@ -81,7 +81,7 @@ node skills/app-demo-video/demo.mjs render example/demo.json out.mp4
 | | For |
 |---|---|
 | [Node](https://nodejs.org) 22+ | the scripts |
-| [ffmpeg](https://ffmpeg.org) with `drawtext` | reading and joining frames |
+| [ffmpeg](https://ffmpeg.org) with `drawtext` | reading and joining frames. On macOS: `brew install ffmpeg-full` |
 | Chrome, Chromium or Edge | drawing them (`CHROME=/path/to/it` if it isn't found) |
 | [adb](https://developer.android.com/tools/adb) and Python 3 | recording an Android phone; not needed for your own recordings |
 
@@ -113,7 +113,13 @@ Every field is in [SKILL.md](skills/app-demo-video/SKILL.md).
 
 ## Status
 
-Being tested.
+| | Making the video | Recording Android |
+|---|---|---|
+| Linux | tested on every push | tested by hand on an emulator |
+| macOS | tested on every push | not tested |
+| Windows | tested on every push | not tested; needs WSL or Git Bash |
+
+iPhone and iOS simulator recordings go in like any other video file, but I haven't tried one yet.
 
 Found a bug, or made a video with it? [Open an issue](https://github.com/DhrubaDC1/app-demo-video/issues): I'd like to see it. If it saved you an afternoon in a video editor, a star helps others find it.
 
